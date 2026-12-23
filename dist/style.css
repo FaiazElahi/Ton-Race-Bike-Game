@@ -205,3 +205,18 @@ body.mobile-device .result-dialog:not(:has(.final-leaderboard)) .results-stats b
 
 /* CrazyGames Technical Requirement: prevent tablet/mobile double-tap zoom & selection menus */
 html,body{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+
+/* Arena HUD refresh: keep existing placement while giving panels a clearer, unified frame. */
+#hud{--hud-glass:#07111fd9;--hud-line:#a9d8e638;--hud-glow:#45dff044}
+#hud #map{border-radius:10px;border-color:var(--hud-line);box-shadow:0 10px 32px #0008,inset 0 0 0 1px #ffffff10}
+#hud .standings-panel{padding:7px;border:1px solid var(--hud-line);border-radius:11px;background:linear-gradient(145deg,#111d2bd9,var(--hud-glass));box-shadow:0 12px 30px #0008;backdrop-filter:blur(8px)}
+#hud .rider-row{margin-top:3px;padding:6px 8px;border:1px solid #ffffff0b;border-radius:6px;background:#d9f5ff09}
+#hud .rider-row.watching{border-color:color-mix(in srgb,var(--bike-color) 55%,transparent);background:color-mix(in srgb,var(--bike-color) 18%,#091522)}
+#hud .round{margin-top:5px;padding:7px 9px;border:1px solid #ffffff12;border-radius:7px;background:#030a13b8}
+#hud .round strong{color:#f4fbff;text-shadow:0 0 14px var(--hud-glow)}
+#hud .abilities button{border-color:#b6e4f052;background:linear-gradient(145deg,#1a2a3bdd,#081321e8);box-shadow:0 7px 20px #0007;backdrop-filter:blur(8px)}
+#hud .abilities button.acquired{box-shadow:0 0 22px color-mix(in srgb,var(--bike-color) 55%,transparent),0 8px 20px #0008}
+#hud #pause{border-color:var(--hud-line);border-radius:10px;background:linear-gradient(145deg,#142438e8,#07111fe8);box-shadow:0 8px 22px #0007}
+#hud #race-objective{padding:7px 14px;border:1px solid #ffffff20;border-radius:999px;background:#07111fc9;box-shadow:0 5px 22px #0006;backdrop-filter:blur(8px)}
+body.mobile-controls #hud #direction-controls button,body.mobile-controls #hud .brake-control{border-color:#b6e4f066;border-radius:16px;background:linear-gradient(145deg,#20364be8,#081522e8);box-shadow:0 8px 20px #0008}
+body.gyro-controls #hud #gyro-center{border-color:#b6e4f066;border-radius:10px;background:linear-gradient(145deg,#20364be8,#081522e8);box-shadow:0 8px 20px #0008}
