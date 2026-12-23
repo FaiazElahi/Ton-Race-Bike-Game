@@ -58,11 +58,12 @@ export class Room{
   // disagree with the server by up to a few steps = the rubber-banding you felt online.)
   nextInput(p,now){
     const q=p.queue||(p.queue=[]);
-    if(now-p.last>=500){q.length=0;p.primed=false;return {};}
+    if(now-p.last>=500){q.length=0;p.primed=false;p.held=null;return {};}
     if(q.length>9)q.splice(0,q.length-4);
     if(!p.primed){if(q.length<3)return p.held||{};p.primed=true;}
     const n=q.shift();
-    if(!n){p.primed=false;return p.held?{...p.held,jump:false}:{};}
+    // Keep the stream primed through brief underflows; re-buffering adds avoidable input lag.
+    if(!n)return p.held?{...p.held,jump:false}:{};
     p.ack=n.seq;p.held=n.input;return n.input;
   }
   tick(){
