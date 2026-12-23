@@ -1,0 +1,44 @@
+{
+  "name": "tonrace",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/room/*",
+      "/health",
+      "/match",
+      "/custom"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ROOMS",
+        "class_name": "Room"
+      },
+      {
+        "name": "MATCHMAKER",
+        "class_name": "Matchmaker"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "Room"
+      ]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": [
+        "Matchmaker"
+      ]
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://tonrace.games,https://www.tonrace.games"
+  }
+}

@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {Arena,playerStanding} from '../dist/core.js';
+test('elimination rank remains fixed as later riders die',()=>{const a=new Arena({count:4});a.kill(a.riders[1]);a.kill(a.riders[0]);assert.deepEqual(playerStanding(a),{won:false,rank:3});a.kill(a.riders[2]);assert.deepEqual(playerStanding(a),{won:false,rank:3});});
+test('victory requires a living sole survivor',()=>{const a=new Arena({count:3});a.winner=a.riders[0].team;assert.equal(playerStanding(a).won,false);a.kill(a.riders[1]);a.kill(a.riders[2]);assert.deepEqual(playerStanding(a),{won:true,rank:1});a.kill(a.riders[0]);assert.equal(playerStanding(a).won,false);});
+test('timer does not award victory while multiple riders survive',()=>{const a=new Arena({count:3});a.time=180;a.update(.001);assert.equal(a.finished,false);assert.equal(playerStanding(a).won,false);});

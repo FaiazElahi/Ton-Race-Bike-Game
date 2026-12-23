@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10171d"><title>Ton Race – Free Tron-Style Browser Bike Racing Game</title><meta name="description" content="Play Ton Race, a free Tron-style browser bike racing game. Ride neon arenas, collect boost and jump power-ups, and battle bots or players online."><link rel="canonical" href="https://tonrace.games/"><meta property="og:type" content="website"><meta property="og:site_name" content="Ton Race"><meta property="og:title" content="Ton Race – Free Tron-Style Browser Bike Racing Game"><meta property="og:description" content="Ride neon arenas, collect power-ups, and battle bots or players online in Ton Race."><meta property="og:url" content="https://tonrace.games/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ton Race – Free Tron-Style Browser Bike Racing Game"><meta name="twitter:description" content="Ride neon arenas, collect power-ups, and battle bots or players online in Ton Race."><script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Ton Race","url":"https://tonrace.games/","description":"A browser-based Tron-style bike racing arena game with bot matches, online multiplayer matchmaking, custom rooms, neon-style arenas, and boost and jump power-ups.","genre":["Racing","Action","Arcade"],"gamePlatform":"Web browser"}</script><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="stylesheet" href="style.css?v=34"><link rel="modulepreload" href="vendor/three.module.js"><link rel="modulepreload" href="core.js?v=34"><style>#rotate-screen{display:none;position:fixed;inset:0;z-index:9999;background:#000;place-items:center}#rotate-screen img{display:block;width:100%;height:100%;object-fit:contain}html.rotate-required #rotate-screen{display:grid}html.rotate-required #game-shell{visibility:hidden;pointer-events:none}</style><script src="device-gate.js?v=34"></script>
+<style>
+html,body{height:auto !important;min-height:100%;overflow-y:auto !important;overflow-x:hidden}
+#game-shell{position:relative;width:100%;height:100dvh;min-height:560px;overflow:hidden}
+body.in-game{overflow:hidden !important;height:100dvh !important}
+body.in-game .tonrace-seo-guide{display:none}
+.tonrace-seo-guide{max-width:960px;margin:40px auto 56px;padding:32px 24px;color:#e6eef8;background:#0d131d;border:1px solid #1e293b;border-radius:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;position:relative;z-index:2}
+.tonrace-seo-guide h2{font-size:1.55rem;margin:0 0 12px;color:#00e5ff}
+.tonrace-seo-guide h3{font-size:1.2rem;margin:26px 0 10px;color:#ffffff}
+.tonrace-seo-guide h4{font-size:1.02rem;margin:14px 0 4px;color:#e2e8f0}
+.tonrace-seo-guide p,.tonrace-seo-guide li{color:#b8c7d9}
+.tonrace-seo-guide strong{color:#ffffff}
+.tonrace-seo-guide ul{padding-left:20px;margin:0 0 18px}
+.tonrace-seo-guide nav{border-top:1px solid #1e293b;padding-top:20px;margin-top:24px;display:flex;flex-wrap:wrap;gap:18px}
+.tonrace-seo-guide nav a{color:#00e5ff;text-decoration:none;font-weight:600}
+.tonrace-seo-guide nav a:hover{text-decoration:underline}
+</style>
+</head><body><div id="rotate-screen" role="alert" aria-hidden="true"><img src="assets/rotate-phone.png" loading="lazy" decoding="async" alt="Please rotate your phone to landscape to play Ton Race"></div><div id="game-shell">
+<canvas id="world" aria-label="3D motorcycle arena"></canvas><div class="vignette"></div>
+<div id="loading"><span class="brand">TON <em>RACE</em></span><div class="load-bar" aria-hidden="true"><i></i></div><p>Preparing your ride…</p></div>
+<header id="header"><a class="brand" href="#" aria-label="Ton Race home">TON <em>RACE</em></a><div class="header-right"><button id="sound" class="icon" aria-label="Toggle sound" title="Toggle sound">♪</button><button id="settings" class="icon" aria-label="Settings" title="Settings">⚙</button><button id="fullscreen" class="icon" aria-label="Fullscreen" title="Fullscreen">⛶</button></div></header>
+<main id="menu"><section class="intro"><h1>Leave your mark.</h1><p class="tagline">Outride. Outlast. Own the arena.</p>
+<div class="mode-tabs" role="tablist" aria-label="Game mode"><button class="selected" data-mode="solo" role="tab">PLAY WITH BOTS</button><button data-mode="online" role="tab">PLAY ONLINE</button><button data-mode="custom" role="tab">CUSTOM</button><button id="maps-tab" role="tab" aria-selected="false">MAPS</button></div>
+<div class="match-panel"><div class="options"><label id="opponent-label">OPPONENTS<select id="opponents" aria-label="Number of bots"><option value="3">3 bots</option><option value="1">1 bot</option><option value="5">5 bots</option><option value="9">9 bots</option><option value="14">14 bots</option></select></label><label id="lobby-label" hidden>LOBBY SIZE<select id="lobby-size" aria-label="Online lobby size"><option value="2">2 players</option><option value="4">4 players</option><option value="6">6 players</option></select></label><label id="players-label" hidden>RIDERS<input id="players" aria-label="Total players" type="number" inputmode="numeric" min="2" max="15" step="1" value="6" aria-describedby="players-help"></label><label>MAP<select id="arena-select" aria-label="Arena"><option value="skyport">Skyport</option><option value="coast">Coastal Bowl</option><option value="ridge" selected>Ridgeway</option><option value="harbor">Neon Harbor · Evening</option><option value="midnight">Midnight Circuit · Night</option></select></label><label id="rounds-label" hidden>ROUNDS<select id="custom-rounds" aria-label="Custom room rounds"><option value="1">1 round</option><option value="3" selected>3 rounds</option><option value="5">5 rounds</option><option value="7">7 rounds</option><option value="10">10 rounds</option></select></label><label id="difficulty-label">DIFFICULTY<select id="difficulty" aria-label="Bot difficulty"><option value="easy">Normal</option><option value="normal" selected>Medium</option><option value="hard">Hard</option></select></label></div>
+<p id="players-help" hidden>Choose 2–15 human players for your room.</p><p class="map-description" id="map-description">760 m · raised ridges and one large ramp bridge</p><p id="human-mode-info" hidden></p>
+<button class="play" id="play"><span>PLAY</span><span>↗</span></button><p class="match-note" id="mode-note">Collect boost and jump pickups to use them.</p><div class="menu-keys" id="menu-keys" aria-label="Keyboard controls"><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>S</kbd> Brake</span><span><kbd>SPACE</kbd> Jump</span><span><kbd>SHIFT</kbd> Boost</span><span><kbd>C</kbd> Cam</span><span><kbd>P</kbd> Pause</span></div></div>
+</section><div class="bike-colors" aria-label="Bike color"><button class="active" style="--swatch:#38c9ff" data-color="0" aria-label="Cyan bike"></button><button style="--swatch:#f44599" data-color="1" aria-label="Pink bike"></button><button style="--swatch:#ffab42" data-color="2" aria-label="Amber bike"></button><button style="--swatch:#9974eb" data-color="3" aria-label="Violet bike"></button></div><footer>TON RACE</footer></main>
+<div id="hud" hidden><div class="hud-top"><div class="hud-brand">TON <em>RACE</em><small id="hud-mode">PLAY WITH BOTS</small></div><button id="pause" class="icon" aria-label="Pause">Ⅱ</button></div><aside class="standings-panel" aria-label="Players and match timer"><div class="standing"><div id="roster"></div></div><div class="round"><span>TIME</span><strong id="clock">03:00</strong></div></aside><div id="sudden-death-banner" role="status" aria-live="assertive" hidden><strong>SUDDEN DEATH</strong><span>Stay Inside the sudden death area</span></div><div id="countdown"></div><div id="toast"></div><div id="kill-feed" role="log" aria-live="polite" aria-relevant="additions" aria-label="Eliminations"></div><canvas id="map" width="420" height="315" aria-label="Arena minimap"></canvas><div class="telemetry"><div><strong id="speed">0</strong><span>KM/H</span></div><div class="energy-label"><span>POWER-UPS</span><b id="energy-value">0</b></div><div class="meter"><i id="energy"></i></div><div id="ride-status"></div></div><div class="abilities" aria-label="Collected power-ups"><button id="boost-btn" class="cooling" aria-label="Speed boost · Collect to use"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 1 5 14h6l-1 9L21 9h-7l2-8Z"/></svg><small id="boost-label" class="sr-only">COLLECT TO USE</small></button><button id="jump-btn" class="cooling" aria-label="Jump · Collect to use"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 9 9h-6v8H9v-8H3Z"/><path d="m5 16 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><small id="jump-label" class="sr-only">COLLECT TO USE</small></button></div><button id="brake-btn" class="brake-control" aria-label="Hold to brake"><span>Ⅱ</span><small>BRAKE</small></button><p id="race-objective">Use your <span id="line-word">line</span> to take out enemy players</p><div id="direction-controls"><button id="turn-left" aria-label="Steer left">‹</button><button id="turn-right" aria-label="Steer right">›</button></div><button id="gyro-center">CENTER TILT</button><div class="steering" id="steer-pad" role="slider" tabindex="0" aria-label="Steering: drag left or right" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><span>‹</span><i id="steer-knob"></i><span>›</span><small>DRAG TO STEER</small></div><div class="key-hint" id="key-hint">A / D steer · S brake · SPACE jump · SHIFT boost · C camera</div><div id="spectator" hidden><span id="watching-label" aria-live="polite">SPECTATING</span><div class="spectator-switch"><button id="spectate-prev" aria-label="Spectate previous rider">‹</button><button id="spectate-next" aria-label="Spectate next rider">NEXT RIDER ›</button></div><button id="spectate-exit">BACK TO GARAGE</button><button id="retry">NEW MATCH ↗</button></div><div id="p2-hint" hidden>P2: ← → steer · ↑ boost · ENTER jump</div></div>
+<div id="overlay" class="overlay" hidden><section class="dialog" id="dialog"></section></div></div>
+<section class="tonrace-seo-guide" aria-label="About Ton Race">
+  <h2>Play Ton Race – A Free Tron-Style Bike Racing Browser Game</h2>
+  <p>
+    <strong>Ton Race</strong> is a fast-paced <strong>browser bike racing game</strong> you can play instantly with no download. Ride light-cycle-inspired bikes across neon arenas, outmaneuver rival trails, grab boost and jump power-ups, and compete against smart bots or real players online.
+  </p>
+
+  <h3>Choose Your Race Mode</h3>
+  <ul>
+    <li><strong>Play with Bots:</strong> Practice cornering, jumps, and survival tactics against Normal, Medium, or Hard AI riders.</li>
+    <li><strong>Play Online:</strong> Enter public multiplayer matchmaking to race live players in real time, with smart bots filling any open seats so matches start fast.</li>
+    <li><strong>Custom Rooms:</strong> Create a private 4-digit room code, pick your arena, player count (2–15), and round count, and invite friends.</li>
+  </ul>
+
+  <h3>Browser Game Controls</h3>
+  <p>
+    <strong>Desktop:</strong> <strong>A / D</strong> or Left/Right Arrows to steer, <strong>S</strong> to brake, <strong>Space</strong> to jump, <strong>Shift</strong> to boost, and <strong>C</strong> to switch camera view.<br>
+    <strong>Mobile:</strong> Use the responsive on-screen touch controls in landscape mode.
+  </p>
+
+  <h3>Frequently Asked Questions</h3>
+  <h4>Is Ton Race a free browser bike game?</h4>
+  <p>Yes. Ton Race runs directly in desktop and mobile web browsers with zero installation required.</p>
+
+  <h4>Can I play Ton Race multiplayer with friends?</h4>
+  <p>Yes. Select <strong>Custom</strong> to generate a 4-digit room code your friends can join from any browser, or click <strong>Play Online</strong> for public matchmaking.</p>
+
+  <h4>Is Ton Race an official TRON game?</h4>
+  <p>No. Ton Race is an independent browser arcade racing game inspired by neon light-cycle arena combat.</p>
+
+  <nav aria-label="Game Guides">
+    <a href="/">Play Game</a>
+    <a href="/what-is-ton-race/">What Is Ton Race</a>
+    <a href="/how-to-play/">How to Play &amp; Controls</a>
+    <a href="/multiplayer/">Multiplayer &amp; Custom Rooms</a>
+    <a href="/maps/">Racing Maps &amp; Arenas</a>
+  </nav>
+</section>
+<script type="module" src="game.js?v=35"></script></body></html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ton Race Multiplayer – Online Bike Racing & Custom Rooms</title>
+  <meta name="description" content="Play Ton Race online with real players via public matchmaking or create a private 4-digit custom room for 2 to 15 racers.">
+  <link rel="canonical" href="https://tonrace.games/multiplayer/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ton Race">
+  <meta property="og:title" content="Ton Race Multiplayer – Online Bike Racing & Custom Rooms">
+  <meta property="og:description" content="Play Ton Race online with real players via public matchmaking or create a private 4-digit custom room for 2 to 15 racers.">
+  <meta property="og:url" content="https://tonrace.games/multiplayer/">
+  <meta name="twitter:card" content="summary">
+  <style>
+    :root {
+      --bg: #080c14;
+      --card: #0e1522;
+      --border: #1e293b;
+      --cyan: #00e5ff;
+      --pink: #ff1493;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(14, 21, 34, 0.9);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+    }
+    .nav-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--cyan);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--cyan); }
+    .play-btn {
+      background: var(--cyan);
+      color: #041019 !important;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    main {
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+    h1 { font-size: 2.1rem; color: #ffffff; margin-bottom: 12px; }
+    h2 { font-size: 1.4rem; color: var(--cyan); margin-top: 32px; margin-bottom: 10px; }
+    h3 { font-size: 1.1rem; color: #ffffff; margin-top: 20px; margin-bottom: 6px; }
+    p, li { color: var(--muted); }
+    strong { color: var(--text); }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 24px 0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 { margin-top: 0; color: var(--cyan); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      background: var(--card);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: #ffffff; background: #131d2e; }
+    footer {
+      max-width: 960px;
+      margin: 60px auto 32px;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--cyan); text-decoration: none; margin-right: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">TON RACE</a>
+      <nav>
+        <a href="/what-is-ton-race/">What Is Ton Race</a>
+        <a href="/how-to-play/">How to Play</a>
+        <a href="/multiplayer/">Multiplayer</a>
+        <a href="/maps/">Maps</a>
+        <a class="play-btn" href="/">Play Now</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    
+<h1>Ton Race Multiplayer – Online Matchmaking &amp; Custom Rooms</h1>
+<p>Compete against real riders worldwide in <strong>Ton Race Multiplayer</strong> directly from your web browser—no account registration or download required.</p>
+
+<h2>Two Ways to Race Online</h2>
+<div class="card-grid">
+  <div class="card">
+    <h3>Public Online Matchmaking</h3>
+    <p>Select <strong>Play Online</strong>, choose your preferred arena, player count (2, 4, or 6 players), and round count, and join the live queue. Matches launch automatically once players connect.</p>
+  </div>
+  <div class="card">
+    <h3>Private Custom Rooms</h3>
+    <p>Select <strong>Custom Room</strong> to generate a unique <strong>4-digit room code</strong>. Configure 2 to 15 player slots, pick any map, set 1 to 10 rounds, and share the code with friends.</p>
+  </div>
+</div>
+
+<h2>How Multi-Round Series &amp; Scoring Work</h2>
+<ul>
+  <li><strong>Authoritative 60 Hz Physics:</strong> All movement, trail collisions, jumps, and pickups are validated by the server for fair competitive play.</li>
+  <li><strong>Round Voting:</strong> Between rounds in multi-round series, surviving and eliminated players vote to start the next round immediately.</li>
+  <li><strong>Series Leaderboard:</strong> Rankings track round wins, total survival time in seconds, and opponent eliminations across the full match.</li>
+</ul>
+
+  </main>
+  <footer>
+    <div>
+      <a href="/">Home</a>
+      <a href="/what-is-ton-race/">What Is Ton Race</a>
+      <a href="/how-to-play/">How to Play</a>
+      <a href="/multiplayer/">Multiplayer</a>
+      <a href="/maps/">Maps</a>
+    </div>
+    <div>Ton Race – Free Browser Bike Racing Game</div>
+  </footer>
+</body>
+</html>

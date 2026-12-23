@@ -1,0 +1,2 @@
+export function totals(history){const map=new Map();for(const round of history)for(const r of round){const v=map.get(r.id)||{id:r.id,name:r.name,seconds:0,kills:0,wins:0};v.seconds+=r.seconds;v.kills+=r.kills;v.wins+=r.alive?1:0;map.set(r.id,v);}return [...map.values()].sort((a,b)=>b.seconds-a.seconds||b.kills-a.kills||a.id.localeCompare(b.id)).map((r,i)=>({...r,rank:i+1}));}
+export function decision(players,votes,minPlayers=2){if(players.length<minPlayers)return 'finish';return players.every(p=>votes.get(p.id)==='ready')?'start':'wait';}

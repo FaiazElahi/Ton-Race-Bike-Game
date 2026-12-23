@@ -1,0 +1,15 @@
+{
+  "name": "ton-race-arena",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "build": "node -e \"import('node:fs').then(fs => { if (fs.existsSync('public')) fs.cpSync('public', 'dist', { recursive: true }); })\""
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
