@@ -12,12 +12,12 @@ import {roomClient} from './rooms.js?v=36';
 import {createSuddenDeathZone} from './sudden-death.js?v=34';
 import {isMobileDevice,meterSpeed,GyroSteering} from './controls.js?v=34';
 import {spectatorTarget,cycleSpectator,canSpectate} from './spectator.js?v=34';
-import {mapLighting,bikeNeedsNightLift} from './lighting.js?v=34';
+import {mapLighting,bikeNeedsNightLift} from './lighting.js?v=35';
 import {mergeStatic,pickupIcon} from './scene-shared.js?v=34';
 import * as THREE from './vendor/three.module.js';
 import {Arena,COLORS,clamp,surfaceHeight,rideHeight,damp,PHYSICS,MAPS,playerStanding,SUDDEN_DEATH,suddenDeathState} from './core.js?v=34';
 import {createBike,reflectionEnvironment,setBikeNightVisibility,BIKE_PRESENTATION} from './visuals.js?v=34';
-import {createTerrain} from './environment.js?v=35';
+import {createTerrain} from './environment.js?v=36';
 import {Platform} from './platform.js?v=34';
 import {SoftwareRenderer} from './software-renderer.js?v=34';
 const $=id=>document.getElementById(id), TAU=Math.PI*2;
@@ -90,7 +90,7 @@ $('players').onblur=()=>{$('players').value=clamp(Math.round(Number($('players')
 $('arena-select').onchange=()=>{$('map-description').textContent=MAPS[$('arena-select').value].description;setEnvironment($('arena-select').value,MAPS[$('arena-select').value].size);};
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{chosenColor=Number(b.dataset.color);hero.userData.neon.color.set(COLORS[chosenColor]);hero.userData.shell.color.set(COLORS[chosenColor]);hero.userData.shell.emissive.set(COLORS[chosenColor]);hero.userData.shell.userData.dayColor=hero.userData.shell.color.clone();setBikeNightVisibility(hero,bikeNeedsNightLift($('arena-select').value));document.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('active',x===b));});
 const previewCache=new Map();const previewParking=document.createElement('div');previewParking.hidden=true;document.body.append(previewParking);
-function getPreview(id){const key=id;if(previewCache.has(key))return previewCache.get(key);const video=document.createElement('video');video.controls=false;video.autoplay=true;video.disablePictureInPicture=true;video.playsInline=true;video.muted=true;video.loop=true;video.preload='metadata';video.dataset.map=id;video.poster='./assets/previews/'+id+'.jpg?v=22';video.src='./assets/previews/'+id+'.mp4?v=25';video.setAttribute('controlslist','nodownload nofullscreen noremoteplayback');video.setAttribute('aria-label','Map gameplay preview');previewParking.append(video);previewCache.set(key,video);video.load();return video;}
+function getPreview(id){const key=id;if(previewCache.has(key))return previewCache.get(key);const video=document.createElement('video');video.controls=false;video.autoplay=true;video.disablePictureInPicture=true;video.playsInline=true;video.muted=true;video.loop=true;video.preload='metadata';video.dataset.map=id;video.poster='./assets/previews/'+id+'.jpg?v=23';video.src='./assets/previews/'+id+'.mp4?v=26';video.setAttribute('controlslist','nodownload nofullscreen noremoteplayback');video.setAttribute('aria-label','Map gameplay preview');previewParking.append(video);previewCache.set(key,video);video.load();return video;}
 function parkPreview(){const video=$('map-video');if(video){video.pause();video.removeAttribute('id');video.removeAttribute('src');video.load();previewCache.delete(video.dataset.map);video.remove();}}
 function warmPreviews(){if(state!=='menu'||document.hidden||navigator.connection?.saveData)return;getPreview($('arena-select').value);}
 $('maps-tab').onpointerenter=warmPreviews;$('maps-tab').onfocus=warmPreviews;

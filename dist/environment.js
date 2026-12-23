@@ -57,10 +57,9 @@ export function createTerrain(layout,size,textures,softwareMode=false){
  }
  if(concrete){const tile=layout==='ridge'?28:20;concrete.repeat.set(size*2/tile,size*2/tile);}
  const geometry=new THREE.PlaneGeometry(size*2,size*2,softwareMode?72:192,softwareMode?72:192);geometry.rotateX(-Math.PI/2);const points=geometry.attributes.position,colors=[];
- const surface=layout==='coast'?0x93b4a5:layout==='ridge'?0xa298b7:0x9cacc0,rampSurface=layout==='coast'?0x8ad8c4:layout==='ridge'?0xb48dd5:0x82c9d2;
- for(let i=0;i<points.count;i++){const x=points.getX(i),z=points.getZ(i);points.setY(i,surfaceHeight(x,z,size,layout));const ramp=layout==='skyport'?Math.abs(Math.abs(x)-52)<12&&Math.abs(z)<52:layout==='coast'?Math.hypot(x,z)<95:Math.abs(x)<15&&Math.abs(z)<87;const color=new THREE.Color(day?(ramp?rampSurface:surface):(layout==='harbor'?0xb8b2b6:0x39374e));colors.push(color.r,color.g,color.b);}geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.computeVertexNormals();geometry.computeBoundingBox();geometry.computeBoundingSphere();
+ for(let i=0;i<points.count;i++){const x=points.getX(i),z=points.getZ(i);points.setY(i,surfaceHeight(x,z,size,layout));colors.push(1,1,1);}geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.computeVertexNormals();geometry.computeBoundingBox();geometry.computeBoundingSphere();
  // Simple lit terrain avoids bump/environment shader permutations.
- const groundMaterial=layout==='midnight'?new THREE.MeshBasicMaterial({color:0x000000,toneMapped:false,fog:false,side:THREE.DoubleSide}):new THREE.MeshLambertMaterial({color:0xffffff,...(concrete?{map:concrete}:{}),vertexColors:true,side:THREE.DoubleSide});
+ const groundMaterial=layout==='midnight'?new THREE.MeshBasicMaterial({color:0x151b2a,toneMapped:false,fog:false,side:THREE.DoubleSide}):new THREE.MeshLambertMaterial({color:0xffffff,...(concrete?{map:concrete}:{}),vertexColors:true,side:THREE.DoubleSide});
  const ground=new THREE.Mesh(geometry,groundMaterial);ground.name='arena-ground';ground.receiveShadow=true;ground.frustumCulled=false;ground.userData.isGround=true;terrainGroup.add(ground);
  const wallMat=new THREE.MeshLambertMaterial({color:day?0x10182b:0x050506,fog:false}),seamMat=new THREE.MeshBasicMaterial({color:day?0x52e7e8:0x00f5ff,toneMapped:false});
  for(const side of [-1,1])for(const [w,d,x,z]of [[size*2+BOUNDARY.thickness,BOUNDARY.thickness,0,side*size],[BOUNDARY.thickness,size*2+BOUNDARY.thickness,side*size,0]]){

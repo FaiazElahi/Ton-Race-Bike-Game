@@ -90,5 +90,5 @@ test('all three day maps have brighter light, softer fill and clearer long views
 });
 test('Harbor evening and Midnight lighting retain every previous parameter',()=>{
  assert.deepEqual(mapLighting('harbor'),{day:false,evening:true,background:0x91a7d1,fog:0xb0a4be,fogDensity:.00052,sunColor:0xffcfad,sunIntensity:1.65,sunDirection:[-38,65,25],skyColor:0xb8c9ee,groundColor:0x777887,hemisphereIntensity:1.8,sideColor:0xb8caff,sideIntensity:.8,sideDirection:[25,15,-30],environmentIntensity:.9,exposure:1.08});
- assert.deepEqual(mapLighting('midnight'),{day:false,evening:false,background:0x050917,fog:0x080d1e,fogDensity:.0012,sunColor:0x9fb8f0,sunIntensity:2.2,sunDirection:[-38,65,25],skyColor:0xc9d9e5,groundColor:0x536079,hemisphereIntensity:2.1,sideColor:0xb677f5,sideIntensity:1.4,sideDirection:[25,15,-30],environmentIntensity:.95,exposure:1.05});
+ assert.deepEqual(mapLighting('midnight'),{day:false,evening:false,background:0x070c18,fog:0x0b1325,fogDensity:.001,sunColor:0xb4c9ff,sunIntensity:2.35,sunDirection:[-38,65,25],skyColor:0xd6e0ff,groundColor:0x46516b,hemisphereIntensity:2.35,sideColor:0xc09aff,sideIntensity:1.55,sideDirection:[25,15,-30],environmentIntensity:1.05,exposure:1.1});
 });
