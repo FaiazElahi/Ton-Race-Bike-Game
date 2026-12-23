@@ -4,9 +4,9 @@ import {MinimapRenderer} from './minimap.js?v=34';
 import {KillFeed} from './kill-feed.js?v=34';
 import {updatePowerupHUD} from './powerup-hud.js?v=34';
 import {LocalPrediction} from './prediction.js?v=34';
-const localPrediction=new LocalPrediction();const localRear=[];let pingEl=null;function showPing(ms){if(!pingEl){pingEl=document.createElement('div');pingEl.style.cssText='position:fixed;right:10px;bottom:8px;z-index:5;font:600 11px monospace;color:#8cf;opacity:.75;pointer-events:none';document.body.appendChild(pingEl);}pingEl.hidden=false;pingEl.textContent='PING '+Math.round(ms)+' ms';}let networkMenu=false,roundCanSee=false;
+const localPrediction=new LocalPrediction();const localRear=[];let pingEl=null;function showPing(){}let networkMenu=false,roundCanSee=false;
 import {NetworkMotion,finalStandings,survivalClock} from './net-motion.js?v=34';
-import {RaceAudio} from './race-audio.js?v=34';
+import {RaceAudio} from './race-audio.js?v=35';
 const networkMotion=new NetworkMotion();
 import {roomClient} from './rooms.js?v=36';
 import {createSuddenDeathZone} from './sudden-death.js?v=34';
@@ -17,7 +17,7 @@ import {mergeStatic,pickupIcon} from './scene-shared.js?v=34';
 import * as THREE from './vendor/three.module.js';
 import {Arena,COLORS,clamp,surfaceHeight,rideHeight,damp,PHYSICS,MAPS,playerStanding,SUDDEN_DEATH,suddenDeathState} from './core.js?v=34';
 import {createBike,reflectionEnvironment,setBikeNightVisibility,BIKE_PRESENTATION} from './visuals.js?v=34';
-import {createTerrain} from './environment.js?v=34';
+import {createTerrain} from './environment.js?v=35';
 import {Platform} from './platform.js?v=34';
 import {SoftwareRenderer} from './software-renderer.js?v=34';
 const $=id=>document.getElementById(id), TAU=Math.PI*2;
@@ -64,7 +64,7 @@ try{for(const key of ['muted','quality','credits'])if(localStorage.getItem('tonr
 let audioCtx,engine,engineGain,raceAudio,audioGate;function soundInit(){if(!audioCtx){audioCtx=new(window.AudioContext||window.webkitAudioContext)();audioGate=audioCtx.createGain();audioGate.gain.value=muted||platform.muted||adPaused?0:1;audioGate.connect(audioCtx.destination);raceAudio=new RaceAudio(audioCtx,audioGate);}if(audioCtx.state==='suspended'||audioCtx.state==='interrupted')audioCtx.resume().catch(()=>{});}
 document.addEventListener('pointerdown',soundInit,{capture:true});document.addEventListener('keydown',soundInit,{capture:true});
 function beep(f=600,d=.1,type='sine',v=.04){if(!audioCtx||muted||platform.muted||adPaused)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';v*=.18;o.frequency.setValueAtTime(f,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(40,f*.5),audioCtx.currentTime+d);g.gain.setValueAtTime(v,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioGate);o.start();o.stop(audioCtx.currentTime+d);o.onended=()=>{o.disconnect();g.disconnect();};}
-function audioUpdate(){if(audioGate)audioGate.gain.setValueAtTime(muted||platform.muted||adPaused?0:1,audioCtx.currentTime);if(!raceAudio)return;const r=state==='spectating'?spectatorTarget(arena?.riders||[],watchedId):arena?.riders[0];raceAudio.update(r,(state==='playing'||state==='spectating')&&r?.alive&&!muted&&!platform.muted&&!adPaused&&!rotationBlocked()&&!document.hidden,!muted&&!platform.muted&&!adPaused&&!rotationBlocked()&&!document.hidden);}
+function audioUpdate(){if(audioGate)audioGate.gain.setValueAtTime(muted||platform.muted||adPaused?0:1,audioCtx.currentTime);if(!raceAudio)return;const r=state==='spectating'?spectatorTarget(arena?.riders||[],watchedId):arena?.riders[0],controls=state==='playing'&&!networkMenu?{...inputs()[0],active:true}:{};raceAudio.update(r,(state==='playing'||state==='spectating')&&r?.alive&&!muted&&!platform.muted&&!adPaused&&!rotationBlocked()&&!document.hidden,!muted&&!platform.muted&&!adPaused&&!rotationBlocked()&&!document.hidden,controls);}
 function raceEffect(kind){if(raceAudio&&!muted&&!platform.muted&&!adPaused&&!rotationBlocked())raceAudio.effect(kind);}
 function disposeGroup(group,keepHero=false){const mats=new Set(),maps=new Set();for(const item of [...group.children]){if(keepHero&&item===hero){group.remove(item);continue;}item.traverse(o=>{o.geometry?.dispose();if(o.customDepthMaterial)mats.add(o.customDepthMaterial);if(o.material&&!([metal,dark,chrome,rubber].includes(o.material))){mats.add(o.material);if(o.material.map&&!Object.values(surfaceTextures).includes(o.material.map))maps.add(o.material.map);}});group.remove(item);}for(const m of mats)m.dispose();for(const map of maps)map.dispose();}
 function boundaries(size){disposeGroup(worldGroup);}
